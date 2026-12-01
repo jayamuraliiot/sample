@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<meta name="theme-color" content="#0a0e1a"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="MAAX CRM"/>
+<meta name="description" content="MAAX Electronic Security Solutions - Business CRM"/>
+<title>MAAX CRM</title>
+
+<!-- PWA Manifest inline -->
+<script id="manifest-json" type="application/json">{
+  "name":"MAAX Electronic Security Solutions",
+  "short_name":"MAAX CRM",
+  "description":"Customer & Business Management",
+  "start_url":"./",
+  "display":"standalone",
+  "background_color":"#0a0e1a",
+  "theme_color":"#00b4d8",
+  "orientation":"portrait-primary",
+  "icons":[
+    {"src":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='32' fill='%230a0e1a'/%3E%3Cpath d='M96 32L48 56v40c0 33 22 62 48 72 26-10 48-39 48-72V56z' fill='%2300b4d8' opacity='.3'/%3E%3Cpath d='M96 44L56 64v32c0 26 17 49 40 58 23-9 40-32 40-58V64z' fill='%2300b4d8'/%3E%3Ctext x='96' y='108' text-anchor='middle' fill='white' font-size='36' font-family='Arial' font-weight='bold'%3EM%3C/text%3E%3C/svg%3E","sizes":"192x192","type":"image/svg+xml"},
+    {"src":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='80' fill='%230a0e1a'/%3E%3Cpath d='M256 80L120 144v108c0 88 60 166 136 193 76-27 136-105 136-193V144z' fill='%2300b4d8' opacity='.3'/%3E%3Cpath d='M256 108L148 160v92c0 70 48 131 108 153 60-22 108-83 108-153V160z' fill='%2300b4d8'/%3E%3Ctext x='256' y='292' text-anchor='middle' fill='white' font-size='96' font-family='Arial' font-weight='bold'%3EM%3C/text%3E%3C/svg%3E","sizes":"512x512","type":"image/svg+xml"}
+  ]
+}</script>
+
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0a0e1a;font-family:'Segoe UI',system-ui,sans-serif}
+:root{
+  --bg:#0a0e1a;--card:#111827;--card2:#1a2235;--border:#1e2d45;
+  --accent:#00b4d8;--accent2:#0077b6;--green:#10b981;--red:#ef4444;
+  --yellow:#f59e0b;--purple:#8b5cf6;--text:#e2e8f0;--muted:#64748b;
+}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+input,select,textarea,button{font-family:inherit}
+.page{display:none;height:100%;overflow-y:auto;padding:16px 14px 80px}
+.page.active{display:block}
+/* Bottom Nav */
+#bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--border);display:flex;z-index:100;height:60px}
+#bottom-nav button{flex:1;background:none;border:none;color:var(--muted);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:9px;font-weight:600;padding:0;transition:color 0.15s}
+#bottom-nav button.active{color:var(--accent)}
+#bottom-nav button svg{width:20px;height:20px}
+/* Header */
+.top-bar{background:var(--card);border-bottom:1px solid var(--border);padding:12px 14px;position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between}
+.top-bar h1{color:var(--text);font-size:16px;font-weight:900}
+.top-bar .logo{display:flex;align-items:center;gap:8px}
+.logo-icon{background:linear-gradient(135deg,var(--accent2),var(--accent));border-radius:8px;padding:6px;width:32px;height:32px;display:flex;align-items:center;justify-content:center}
+/* Cards */
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:12px}
+.kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px}
+.kpi .val{font-size:22px;font-weight:900;color:var(--text);margin-top:10px}
+.kpi .lbl{font-size:11px;color:var(--muted);margin-top:2px}
+/* Buttons */
+.btn{border:none;border-radius:8px;padding:10px 16px;font-weight:700;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:opacity 0.15s}
+.btn:active{opacity:0.75}
+.btn-primary{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff}
+.btn-ghost{background:transparent;color:var(--accent);border:1px solid rgba(0,180,216,0.3)}
+.btn-danger{background:rgba(239,68,68,0.15);color:var(--red);border:1px solid rgba(239,68,68,0.3)}
+.btn-success{background:rgba(16,185,129,0.15);color:var(--green);border:1px solid rgba(16,185,129,0.3)}
+.btn-sm{padding:6px 12px;font-size:11px}
+.btn-block{width:100%;justify-content:center}
+/* Form */
+.form-group{margin-bottom:12px}
+.form-group label{color:var(--muted);font-size:11px;font-weight:700;display:block;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.5px}
+.form-group input,.form-group select,.form-group textarea{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--text);font-size:13px;outline:none}
+.form-group textarea{resize:vertical;min-height:70px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+/* Modal */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:200;align-items:flex-end}
+.modal-overlay.open{display:flex}
+.modal-box{background:var(--card);border-radius:18px 18px 0 0;padding:20px;width:100%;max-height:85vh;overflow-y:auto;border-top:1px solid var(--border)}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.modal-header h3{color:var(--text);font-size:16px;font-weight:900}
+.close-btn{background:var(--bg);border:none;color:var(--muted);width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center}
+/* Badge */
+.badge{padding:2px 10px;border-radius:999px;font-size:10px;font-weight:800;display:inline-block}
+/* List items */
+.list-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:8px}
+.list-item .title{color:var(--text);font-size:14px;font-weight:700;margin-bottom:3px}
+.list-item .sub{color:var(--muted);font-size:11px}
+/* Search */
+.search-box{position:relative;margin-bottom:14px}
+.search-box input{width:100%;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 12px 10px 36px;color:var(--text);font-size:13px;outline:none}
+.search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px}
+/* Tables */
+.data-table{width:100%;border-collapse:collapse}
+.data-table th{padding:10px 12px;text-align:left;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:0.5px;background:var(--card2);white-space:nowrap}
+.data-table td{padding:10px 12px;border-top:1px solid var(--border);color:var(--text);font-size:12px}
+/* FAB */
+.fab{position:fixed;bottom:72px;right:16px;width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--accent2),var(--accent));border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(0,180,216,0.4);z-index:90;font-size:24px;color:#fff}
+/* Progress bar */
+.progress-bar{background:var(--bg);border-radius:999px;height:8px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent));border-radius:999px;transition:width 0.3s}
+/* Alert banner */
+.alert{border-radius:10px;padding:12px 14px;margin-bottom:10px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
+.alert-warning{background:rgba(245,158,11,0.12);color:var(--yellow);border:1px solid rgba(245,158,11,0.3)}
+.alert-danger{background:rgba(239,68,68,0.12);color:var(--red);border:1px solid rgba(239,68,68,0.3)}
+.alert-success{background:rgba(16,185,129,0.12);color:var(--green);border:1px solid rgba(16,185,129,0.3)}
+/* Checklist */
+.check-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.check-box{width:22px;height:22px;border-radius:6px;border:2px solid var(--muted);background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.check-box.checked{background:var(--green);border-color:var(--green)}
+/* Finance rows */
+.finance-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.amount-in{color:var(--green);font-weight:800;font-size:14px}
+.amount-out{color:var(--red);font-weight:800;font-size:14px}
+/* Status dots */
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:4px}
+/* WhatsApp button */
+.wa-btn{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;background:rgba(37,211,102,0.15);color:#25d366;border:1px solid rgba(37,211,102,0.3);border-radius:6px;font-size:11px;font-weight:700;text-decoration:none;cursor:pointer}
+/* Product card */
+.product-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.product-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px}
+/* Tab filter */
+.tab-filter{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:14px;scrollbar-width:none}
+.tab-filter::-webkit-scrollbar{display:none}
+.tab-btn{padding:6px 14px;border-radius:999px;font-size:11px;font-weight:700;cursor:pointer;border:none;white-space:nowrap;flex-shrink:0}
+/* Toast */
+#toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--green);color:#fff;padding:10px 20px;border-radius:99px;font-size:13px;font-weight:700;z-index:300;display:none;box-shadow:0 4px 20px rgba(0,0,0,0.4)}
+</style>
+</head>
+<body>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<!-- TOP BAR -->
+<div class="top-bar" id="top-bar">
+  <div class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" width="18" height="18"><path d="M12 2L3 7v5c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7z"/></svg>
+    </div>
+    <div>
+      <div style="color:var(--text);font-size:13px;font-weight:900;line-height:1.1">MAAX CRM</div>
+      <div style="color:var(--muted);font-size:9px;letter-spacing:1px">SECURITY SOLUTIONS</div>
+    </div>
+  </div>
+  <div id="top-actions"></div>
+</div>
+
+<!-- PAGES -->
+<div id="page-dashboard" class="page active" style="padding-top:0">
+  <!-- rendered by JS -->
+</div>
+<div id="page-customers" class="page"></div>
+<div id="page-appointments" class="page"></div>
+<div id="page-finance" class="page"></div>
+<div id="page-products" class="page"></div>
+<div id="page-amc" class="page"></div>
+<div id="page-dailyplan" class="page"></div>
+<div id="page-whatsapp" class="page"></div>
+<div id="page-reminders" class="page"></div>
+<div id="page-zoom" class="page"></div>
+<div id="page-backup" class="page"></div>
+
+<!-- BOTTOM NAV -->
+<nav id="bottom-nav">
+  <button onclick="navigate('dashboard')" id="nav-dashboard" class="active">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+    Home
+  </button>
+  <button onclick="navigate('customers')" id="nav-customers">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    Customers
+  </button>
+  <button onclick="navigate('appointments')" id="nav-appointments">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    Appts
+  </button>
+  <button onclick="navigate('finance')" id="nav-finance">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 1 0 0 7h5a3.5 3.5 0 1 1 0 7H6"/></svg>
+    Finance
+  </button>
+  <button onclick="navigate('reminders')" id="nav-reminders">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+    Alerts
+  </button>
+  <button onclick="showMore()" id="nav-more">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+    More
+  </button>
+</nav>
+
+<!-- MORE MENU MODAL -->
+<div class="modal-overlay" id="more-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>More Modules</h3>
+      <button class="close-btn" onclick="closeModal('more-modal')">✕</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <button class="btn btn-ghost btn-block" onclick="navigate('products');closeModal('more-modal')" style="justify-content:flex-start;gap:10px;padding:14px">📦 Products</button>
+      <button class="btn btn-ghost btn-block" onclick="navigate('amc');closeModal('more-modal')" style="justify-content:flex-start;gap:10px;padding:14px">📄 AMC Letters</button>
+      <button class="btn btn-ghost btn-block" onclick="navigate('dailyplan');closeModal('more-modal')" style="justify-content:flex-start;gap:10px;padding:14px">📋 Daily Plan</button>
+      <button class="btn btn-ghost btn-block" onclick="navigate('whatsapp');closeModal('more-modal')" style="justify-content:flex-start;gap:10px;padding:14px">💬 WhatsApp</button>
+      <button class="btn btn-ghost btn-block" onclick="navigate('zoom');closeModal('more-modal')" style="justify-content:flex-start;gap:10px;padding:14px">🎥 Zoom Calls</button>
+      <button class="btn btn-ghost btn-block" onclick="navigate('backup');closeModal('more-modal')" style="justify-content:flex-start;gap:10px;padding:14px;border-color:rgba(16,185,129,0.4);color:var(--green)">💾 Backup & Restore</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD CUSTOMER MODAL -->
+<div class="modal-overlay" id="customer-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="customer-modal-title">Add Customer</h3>
+      <button class="close-btn" onclick="closeModal('customer-modal')">✕</button>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Full Name *</label><input id="c-name" placeholder="Customer name"/></div>
+      <div class="form-group"><label>Phone *</label><input id="c-phone" type="tel" placeholder="9876543210"/></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Email</label><input id="c-email" type="email" placeholder="email@gmail.com"/></div>
+      <div class="form-group"><label>Service</label>
+        <select id="c-service"><option>CCTV</option><option>VDP</option><option>Burglar Alarm</option><option>Home Automation</option><option>Gate Automation</option><option>WiFi Networking</option><option>Electrical</option><option>Access System</option><option>Timers</option><option>Robotics</option><option>Other</option></select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>AMC Date</label><input id="c-amcdate" type="date"/></div>
+      <div class="form-group"><label>AMC Status</label>
+        <select id="c-amcstatus"><option>Active</option><option>Due</option><option>Expired</option><option>None</option></select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Balance (₹)</label><input id="c-balance" type="number" value="0"/></div>
+    </div>
+    <div class="form-group"><label>Address</label><input id="c-address" placeholder="Full address"/></div>
+    <input type="hidden" id="c-id" value=""/>
+    <button class="btn btn-primary btn-block" onclick="saveCustomer()">✓ Save Customer</button>
+  </div>
+</div>
+
+<!-- ADD APPOINTMENT MODAL -->
+<div class="modal-overlay" id="appt-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>New Appointment</h3>
+      <button class="close-btn" onclick="closeModal('appt-modal')">✕</button>
+    </div>
+    <div class="form-group"><label>Customer Name *</label><input id="a-name" placeholder="Customer name"/></div>
+    <div class="form-row">
+      <div class="form-group"><label>Phone</label><input id="a-phone" type="tel" placeholder="9876543210"/></div>
+      <div class="form-group"><label>Type</label>
+        <select id="a-type"><option>Service Call</option><option>Installation</option><option>AMC Visit</option><option>Survey</option><option>Follow Up</option></select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Service</label>
+        <select id="a-service"><option>CCTV</option><option>VDP</option><option>Burglar Alarm</option><option>Home Automation</option><option>Gate Automation</option><option>WiFi Networking</option><option>Electrical</option><option>Access System</option><option>Timers</option><option>Robotics</option><option>Other</option></select>
+      </div>
+      <div class="form-group"><label>Technician</label><input id="a-tech" placeholder="Senthil / Murugan"/></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Date</label><input id="a-date" type="date"/></div>
+      <div class="form-group"><label>Time</label><input id="a-time" type="time"/></div>
+    </div>
+    <div class="form-group"><label>Notes</label><textarea id="a-notes" placeholder="Any instructions..."></textarea></div>
+    <button class="btn btn-primary btn-block" onclick="saveAppt()">✓ Schedule</button>
+  </div>
+</div>
+
+<!-- ADD TRANSACTION MODAL -->
+<div class="modal-overlay" id="txn-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Add Transaction</h3>
+      <button class="close-btn" onclick="closeModal('txn-modal')">✕</button>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Date</label><input id="t-date" type="date"/></div>
+      <div class="form-group"><label>Type</label>
+        <select id="t-type"><option>Received</option><option>Paid</option></select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Customer/Vendor *</label><input id="t-name" placeholder="Name"/></div>
+      <div class="form-group"><label>Amount (₹) *</label><input id="t-amount" type="number" placeholder="0"/></div>
+    </div>
+    <div class="form-group"><label>Payment Mode</label>
+      <select id="t-mode"><option>Cash</option><option>UPI</option><option>NEFT</option><option>RTGS</option><option>Cheque</option><option>Card</option></select>
+    </div>
+    <div class="form-group"><label>Note</label><input id="t-note" placeholder="Purpose..."/></div>
+    <button class="btn btn-primary btn-block" onclick="saveTxn()">✓ Save</button>
+  </div>
+</div>
+
+<!-- ADD PRODUCT MODAL -->
+<div class="modal-overlay" id="product-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="product-modal-title">Add Product</h3>
+      <button class="close-btn" onclick="closeModal('product-modal')">✕</button>
+    </div>
+    <div class="form-group"><label>Product Name *</label><input id="p-name" placeholder="Product name"/></div>
+    <div class="form-row">
+      <div class="form-group"><label>Category</label>
+        <select id="p-cat"><option>CCTV</option><option>VDP</option><option>Burglar Alarm</option><option>Home Automation</option><option>Gate Automation</option><option>WiFi Networking</option><option>Electrical</option><option>Access System</option><option>Timers</option><option>Robotics</option><option>Other</option></select>
+      </div>
+      <div class="form-group"><label>SKU</label><input id="p-sku" placeholder="HIK-2MP-01"/></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Price (₹)</label><input id="p-price" type="number" placeholder="0"/></div>
+      <div class="form-group"><label>Stock</label><input id="p-stock" type="number" placeholder="0"/></div>
+    </div>
+    <input type="hidden" id="p-id" value=""/>
+    <button class="btn btn-primary btn-block" onclick="saveProduct()">✓ Save Product</button>
+  </div>
+</div>
+
+<!-- ADD TASK MODAL -->
+<div class="modal-overlay" id="task-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Add Task</h3>
+      <button class="close-btn" onclick="closeModal('task-modal')">✕</button>
+    </div>
+    <div class="form-group"><label>Task *</label><input id="task-text" placeholder="Task description"/></div>
+    <div class="form-row">
+      <div class="form-group"><label>Priority</label>
+        <select id="task-priority"><option>High</option><option>Medium</option><option>Low</option></select>
+      </div>
+      <div class="form-group"><label>Time</label><input id="task-time" type="time"/></div>
+    </div>
+    <button class="btn btn-primary btn-block" onclick="saveTask()">✓ Add Task</button>
+  </div>
+</div>
+
+<!-- ADD ZOOM MODAL -->
+<div class="modal-overlay" id="zoom-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Schedule Zoom Call</h3>
+      <button class="close-btn" onclick="closeModal('zoom-modal')">✕</button>
+    </div>
+    <div class="form-group"><label>Title *</label><input id="z-title" placeholder="e.g. Robotics Class Batch A"/></div>
+    <div class="form-row">
+      <div class="form-group"><label>Date</label><input id="z-date" type="date"/></div>
+      <div class="form-group"><label>Time</label><input id="z-time" type="time"/></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Type</label>
+        <select id="z-type"><option>Robotics</option><option>Training</option><option>Client Meeting</option><option>Demo</option><option>Support</option><option>Other</option></select>
+      </div>
+      <div class="form-group"><label>Participants</label><input id="z-participants" type="number" placeholder="0"/></div>
+    </div>
+    <div class="form-group"><label>Zoom Link</label><input id="z-link" placeholder="https://zoom.us/j/..."/></div>
+    <button class="btn btn-primary btn-block" onclick="saveZoom()">✓ Schedule</button>
+  </div>
+</div>
+
+<script>
+// ─── STATE ──────────────────────────────────────────────────────────────────
+const todayStr = () => new Date().toISOString().split('T')[0];
+const fmt = n => '₹' + Number(n).toLocaleString('en-IN');
+
+let state = {
+  currentPage: 'dashboard',
+  customers: [
+    {id:1,name:"Rajan Kumar",phone:"9876543210",email:"rajan@gmail.com",address:"Anna Nagar, Chennai",service:"CCTV",amcDate:"2026-06-15",amcStatus:"Active",balance:0},
+    {id:2,name:"Priya Suresh",phone:"9123456780",email:"priya@yahoo.com",address:"T.Nagar, Chennai",service:"VDP",amcDate:"2026-04-01",amcStatus:"Due",balance:2500},
+    {id:3,name:"Mohan Raj",phone:"9988776655",email:"mohan@gmail.com",address:"Velachery, Chennai",service:"Home Automation",amcDate:"2026-03-25",amcStatus:"Expired",balance:0},
+    {id:4,name:"Kavitha Devi",phone:"9001234567",email:"kavitha@outlook.com",address:"Tambaram, Chennai",service:"Access System",amcDate:"2026-08-10",amcStatus:"Active",balance:0},
+  ],
+  appointments: [
+    {id:1,customerName:"Rajan Kumar",phone:"9876543210",type:"Service Call",service:"CCTV",date:todayStr(),time:"10:00",status:"Scheduled",technician:"Senthil",notes:"Camera offline"},
+    {id:2,customerName:"Priya Suresh",phone:"9123456780",type:"Installation",service:"VDP",date:todayStr(),time:"14:00",status:"In Progress",technician:"Murugan",notes:"New install"},
+    {id:3,customerName:"Mohan Raj",phone:"9988776655",type:"AMC Visit",service:"Home Automation",date:"2026-03-21",time:"11:00",status:"Pending",technician:"Senthil",notes:"Annual check"},
+  ],
+  transactions: [
+    {id:1,date:todayStr(),type:"Received",customer:"Rajan Kumar",amount:5000,note:"CCTV advance",mode:"Cash"},
+    {id:2,date:todayStr(),type:"Paid",customer:"CP Plus Supplier",amount:18000,note:"DVR stock",mode:"NEFT"},
+    {id:3,date:todayStr(),type:"Received",customer:"Kavitha Devi",amount:3800,note:"Access control",mode:"UPI"},
+  ],
+  products: [
+    {id:1,name:"Hikvision 2MP Dome",category:"CCTV",price:2800,stock:12,sku:"HIK-2MP"},
+    {id:2,name:"CP Plus 4Ch DVR",category:"CCTV",price:4500,stock:8,sku:"CP-4CH"},
+    {id:3,name:"Samsung VDP 7\"",category:"VDP",price:6200,stock:5,sku:"SAM-VDP"},
+    {id:4,name:"Fingerprint Access",category:"Access System",price:3800,stock:10,sku:"FP-AC"},
+    {id:5,name:"TP-Link Router",category:"WiFi Networking",price:1800,stock:15,sku:"TPL-WIFI"},
+    {id:6,name:"Motion Sensor Alarm",category:"Burglar Alarm",price:1500,stock:20,sku:"MS-ALM"},
+  ],
+  dailyPlan: [
+    {id:1,task:"Call Priya about AMC renewal",priority:"High",status:"Pending",time:"09:00"},
+    {id:2,task:"Purchase CCTV from supplier",priority:"Medium",status:"Done",time:"11:00"},
+    {id:3,task:"Prepare quotation for Anand",priority:"High",status:"Pending",time:"14:00"},
+    {id:4,task:"Send WhatsApp reminders",priority:"Low",status:"Pending",time:"16:00"},
+  ],
+  zoomCalls: [
+    {id:1,title:"Robotics Class - Batch A",date:"2026-03-21",time:"10:00",link:"https://zoom.us/j/123456",type:"Robotics",participants:12,status:"Scheduled"},
+    {id:2,title:"CCTV Training Session",date:"2026-03-22",time:"14:00",link:"https://zoom.us/j/654321",type:"Training",participants:5,status:"Scheduled"},
+  ],
+  apptFilter: 'All'
+};
+
+// Load from localStorage if available
+try { const saved = localStorage.getItem('maax_state'); if(saved) state = {...state,...JSON.parse(saved)}; } catch(e){}
+const save = () => {
+  try {
+    localStorage.setItem('maax_state', JSON.stringify(state));
+    localStorage.setItem('maax_last_saved', new Date().toLocaleString('en-IN'));
+  } catch(e){}
+};
+
+// ─── UTILS ───────────────────────────────────────────────────────────────────
+const statusColor = {Pending:'#f59e0b','In Progress':'#00b4d8',Completed:'#10b981',Scheduled:'#8b5cf6',Cancelled:'#ef4444'};
+const amcColor = {Active:'#10b981',Due:'#f59e0b',Expired:'#ef4444',None:'#64748b'};
+const priColor = {High:'#ef4444',Medium:'#f59e0b',Low:'#10b981'};
+
+const badge = (text, color) => `<span class="badge" style="background:${color}22;color:${color};outline:1px solid ${color}44">${text}</span>`;
+const showToast = (msg) => { const t=document.getElementById('toast'); t.textContent=msg; t.style.display='block'; setTimeout(()=>t.style.display='none',2000); };
+const openModal = (id) => { document.getElementById(id).classList.add('open'); };
+const closeModal = (id) => { document.getElementById(id).classList.remove('open'); };
+
+// ─── NAVIGATION ──────────────────────────────────────────────────────────────
+function navigate(page) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('#bottom-nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  const navBtn = document.getElementById('nav-'+page);
+  if(navBtn) navBtn.classList.add('active');
+  state.currentPage = page;
+  renderPage(page);
+  // Scroll top
+  document.getElementById('page-'+page).scrollTop = 0;
+}
+function showMore() { openModal('more-modal'); }
+
+// ─── RENDER PAGES ────────────────────────────────────────────────────────────
+function renderPage(page) {
+  const el = document.getElementById('page-'+page);
+  switch(page) {
+    case 'dashboard': renderDashboard(el); break;
+    case 'customers': renderCustomers(el); break;
+    case 'appointments': renderAppointments(el); break;
+    case 'finance': renderFinance(el); break;
+    case 'products': renderProducts(el); break;
+    case 'amc': renderAMC(el); break;
+    case 'dailyplan': renderDailyPlan(el); break;
+    case 'whatsapp': renderWhatsApp(el); break;
+    case 'reminders': renderReminders(el); break;
+    case 'zoom': renderZoom(el); break;
+    case 'backup': renderBackup(el); break;
+  }
+}
+
+// ─── DASHBOARD ───────────────────────────────────────────────────────────────
+function renderDashboard(el) {
+  const today = todayStr();
+  const todayAppts = state.appointments.filter(a=>a.date===today);
+  const totalIn = state.transactions.filter(t=>t.type==='Received').reduce((s,t)=>s+t.amount,0);
+  const totalOut = state.transactions.filter(t=>t.type==='Paid').reduce((s,t)=>s+t.amount,0);
+  const dueAMC = state.customers.filter(c=>c.amcStatus==='Due'||c.amcStatus==='Expired');
+  const pendingTasks = state.dailyPlan.filter(t=>t.status==='Pending').length;
+
+  el.innerHTML = `
+  <div style="padding:14px 14px 80px">
+    <div style="margin-bottom:16px">
+      <div style="color:var(--text);font-size:18px;font-weight:900">Good Morning, MAAX! 👋</div>
+      <div style="color:var(--muted);font-size:11px;margin-top:2px">${new Date().toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}</div>
+    </div>
+
+    ${dueAMC.length ? `<div class="alert alert-warning" style="margin-bottom:12px">⚠️ ${dueAMC.length} AMC${dueAMC.length>1?'s':''} Due/Expired — Renew Now!</div>` : ''}
+
+    <div class="kpi-grid">
+      <div class="kpi" style="border-color:rgba(0,180,216,0.3)">
+        <div style="background:rgba(0,180,216,0.15);border-radius:8px;padding:6px 8px;display:inline-block">👥</div>
+        <div class="val" style="color:var(--accent)">${state.customers.length}</div>
+        <div class="lbl">Total Customers</div>
+      </div>
+      <div class="kpi" style="border-color:rgba(139,92,246,0.3)">
+        <div style="background:rgba(139,92,246,0.15);border-radius:8px;padding:6px 8px;display:inline-block">📅</div>
+        <div class="val" style="color:var(--purple)">${todayAppts.length}</div>
+        <div class="lbl">Today's Appointments</div>
+      </div>
+      <div class="kpi" style="border-color:rgba(16,185,129,0.3)">
+        <div style="background:rgba(16,185,129,0.15);border-radius:8px;padding:6px 8px;display:inline-block">💰</div>
+        <div class="val" style="color:var(--green);font-size:16px">${fmt(totalIn)}</div>
+        <div class="lbl">Total Received</div>
+      </div>
+      <div class="kpi" style="border-color:rgba(245,158,11,0.3)">
+        <div style="background:rgba(245,158,11,0.15);border-radius:8px;padding:6px 8px;display:inline-block">📋</div>
+        <div class="val" style="color:var(--yellow)">${pendingTasks}</div>
+        <div class="lbl">Pending Tasks</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="font-size:13px;font-weight:800;color:var(--text);margin-bottom:12px">📅 Today's Schedule</div>
+      ${todayAppts.length === 0 ? '<div style="color:var(--muted);font-size:12px;text-align:center;padding:16px">No appointments today 🎉</div>' :
+        todayAppts.map(a=>`
+        <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">
+          <div style="background:${statusColor[a.status]}22;color:${statusColor[a.status]};border-radius:8px;padding:4px 8px;font-size:11px;font-weight:800;white-space:nowrap">${a.time}</div>
+          <div style="flex:1;min-width:0">
+            <div style="color:var(--text);font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${a.customerName}</div>
+            <div style="color:var(--muted);font-size:10px">${a.type} • ${a.service}</div>
+          </div>
+          ${badge(a.status, statusColor[a.status])}
+        </div>`).join('')
+      }
+    </div>
+
+    <div class="card">
+      <div style="font-size:13px;font-weight:800;color:var(--text);margin-bottom:12px">💰 Finance Summary</div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+        <span style="color:var(--muted);font-size:13px">Received</span><span style="color:var(--green);font-weight:800">${fmt(totalIn)}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+        <span style="color:var(--muted);font-size:13px">Paid Out</span><span style="color:var(--red);font-weight:800">${fmt(totalOut)}</span>
+      </div>
+      <div style="height:1px;background:var(--border);margin:8px 0"></div>
+      <div style="display:flex;justify-content:space-between">
+        <span style="color:var(--text);font-weight:800;font-size:13px">Balance</span>
+        <span style="color:var(--accent);font-weight:900;font-size:17px">${fmt(totalIn-totalOut)}</span>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px">
+      <button class="btn btn-primary btn-block" onclick="navigate('customers')">👥 Customers</button>
+      <button class="btn btn-ghost btn-block" onclick="navigate('appointments')">📅 Appointments</button>
+    </div>
+  </div>`;
+}
+
+// ─── CUSTOMERS ───────────────────────────────────────────────────────────────
+function renderCustomers(el) {
+  const search = el._search || '';
+  const filtered = state.customers.filter(c=>c.name.toLowerCase().includes(search.toLowerCase())||c.phone.includes(search));
+  el.innerHTML = `
+  <div style="padding:0 0 80px">
+    <div class="search-box"><span class="search-icon">🔍</span>
+      <input value="${search}" oninput="document.getElementById('page-customers')._search=this.value;renderPage('customers')" placeholder="Search name or phone..."/>
+    </div>
+    ${filtered.map(c=>`
+    <div class="list-item">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px">
+        <div>
+          <div class="title">${c.name}</div>
+          <div class="sub">📞 ${c.phone} ${c.email?'• '+c.email:''}</div>
+          <div class="sub" style="margin-top:2px">🔧 ${c.service} ${c.address?'• '+c.address:''}</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-shrink:0">
+          <button onclick="editCustomer(${c.id})" style="background:none;border:none;color:var(--accent);cursor:pointer;font-size:16px">✏️</button>
+          <button onclick="deleteCustomer(${c.id})" style="background:none;border:none;color:var(--red);cursor:pointer;font-size:16px">🗑️</button>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px">
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          ${badge(c.amcStatus, amcColor[c.amcStatus]||'#64748b')}
+          ${c.amcDate?`<span style="color:var(--muted);font-size:10px">📅 ${c.amcDate}</span>`:''}
+        </div>
+        ${c.balance!=0?`<span style="color:${c.balance>0?'var(--red)':'var(--yellow)'};font-size:12px;font-weight:700">${fmt(Math.abs(c.balance))} ${c.balance>0?'due':'advance'}</span>`:'<span style="color:var(--green);font-size:11px;font-weight:700">✓ Clear</span>'}
+      </div>
+      <div style="margin-top:8px;display:flex;gap:6px">
+        <a href="tel:${c.phone}" class="btn btn-ghost btn-sm">📞 Call</a>
+        <a href="https://wa.me/91${c.phone}" target="_blank" class="btn btn-sm" style="background:rgba(37,211,102,0.15);color:#25d366;border:1px solid rgba(37,211,102,0.3)">💬 WhatsApp</a>
+      </div>
+    </div>`).join('')}
+    ${filtered.length===0?`<div style="text-align:center;color:var(--muted);padding:40px;font-size:13px">No customers found</div>`:''}
+  </div>`;
+  // FAB
+  let fab = document.getElementById('fab');
+  if(!fab){fab=document.createElement('button');fab.id='fab';fab.className='fab';fab.innerHTML='＋';document.body.appendChild(fab);}
+  fab.onclick = ()=>openAddCustomer();
+  fab.style.display='flex';
+}
+
+function openAddCustomer(){
+  document.getElementById('customer-modal-title').textContent='Add Customer';
+  ['c-name','c-phone','c-email','c-address'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('c-service').value='CCTV';
+  document.getElementById('c-amcstatus').value='Active';
+  document.getElementById('c-balance').value='0';
+  document.getElementById('c-amcdate').value='';
+  document.getElementById('c-id').value='';
+  openModal('customer-modal');
+}
+function editCustomer(id){
+  const c=state.customers.find(x=>x.id===id);if(!c)return;
+  document.getElementById('customer-modal-title').textContent='Edit Customer';
+  document.getElementById('c-name').value=c.name;
+  document.getElementById('c-phone').value=c.phone;
+  document.getElementById('c-email').value=c.email||'';
+  document.getElementById('c-address').value=c.address||'';
+  document.getElementById('c-service').value=c.service;
+  document.getElementById('c-amcstatus').value=c.amcStatus;
+  document.getElementById('c-balance').value=c.balance||0;
+  document.getElementById('c-amcdate').value=c.amcDate||'';
+  document.getElementById('c-id').value=c.id;
+  openModal('customer-modal');
+}
+function saveCustomer(){
+  const id=document.getElementById('c-id').value;
+  const obj={name:document.getElementById('c-name').value,phone:document.getElementById('c-phone').value,email:document.getElementById('c-email').value,address:document.getElementById('c-address').value,service:document.getElementById('c-service').value,amcStatus:document.getElementById('c-amcstatus').value,amcDate:document.getElementById('c-amcdate').value,balance:Number(document.getElementById('c-balance').value)||0};
+  if(!obj.name||!obj.phone){showToast('Name & Phone required');return;}
+  if(id){state.customers=state.customers.map(c=>c.id==id?{...c,...obj}:c);}
+  else{state.customers.push({...obj,id:Date.now()});}
+  save();closeModal('customer-modal');renderPage('customers');showToast('Customer saved ✓');
+}
+function deleteCustomer(id){
+  if(confirm('Delete this customer?')){state.customers=state.customers.filter(c=>c.id!==id);save();renderPage('customers');showToast('Deleted');}
+}
+
+// ─── APPOINTMENTS ────────────────────────────────────────────────────────────
+function renderAppointments(el){
+  const filter = state.apptFilter||'All';
+  const statuses=['All','Scheduled','In Progress','Pending','Completed','Cancelled'];
+  const filtered = filter==='All'?state.appointments:state.appointments.filter(a=>a.status===filter);
+  el.innerHTML=`
+  <div style="padding:0 0 80px">
+    <div class="tab-filter">
+      ${statuses.map(s=>`<button class="tab-btn" onclick="state.apptFilter='${s}';renderPage('appointments')"
+        style="background:${filter===s?(statusColor[s]||'var(--accent)')+'22':'var(--card)'};color:${filter===s?(statusColor[s]||'var(--accent)'):'var(--muted)'};outline:${filter===s?'1px solid '+(statusColor[s]||'var(--accent)')+'44':'none'}">${s}</button>`).join('')}
+    </div>
+    ${filtered.map(a=>`
+    <div class="list-item">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+            <span class="title">${a.customerName}</span>
+            ${badge(a.status,statusColor[a.status]||'#64748b')}
+          </div>
+          <div class="sub">${a.type} • ${a.service} • 👨‍🔧 ${a.technician||'N/A'}</div>
+          <div class="sub" style="margin-top:2px">📅 ${a.date} ⏰ ${a.time}</div>
+          ${a.notes?`<div style="color:var(--accent);font-size:11px;margin-top:4px">📝 ${a.notes}</div>`:''}
+        </div>
+        <button onclick="deleteAppt(${a.id})" style="background:none;border:none;color:var(--red);cursor:pointer;font-size:16px;padding:0 0 0 8px">🗑️</button>
+      </div>
+      <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap">
+        ${a.status!=='Completed'?`<button onclick="updateApptStatus(${a.id},'Completed')" class="btn btn-success btn-sm">✓ Mark Done</button>`:''}
+        ${a.status==='Scheduled'?`<button onclick="updateApptStatus(${a.id},'In Progress')" class="btn btn-ghost btn-sm">▶ Start</button>`:''}
+        ${a.phone?`<a href="https://wa.me/91${a.phone}" target="_blank" class="btn btn-sm" style="background:rgba(37,211,102,0.15);color:#25d366;border:1px solid rgba(37,211,102,0.3)">💬 WA</a>`:''}
+      </div>
+    </div>`).join('')}
+    ${filtered.length===0?`<div style="text-align:center;color:var(--muted);padding:40px;font-size:13px">No appointments</div>`:''}
+  </div>`;
+  let fab=document.getElementById('fab');if(!fab){fab=document.createElement('button');fab.id='fab';fab.className='fab';fab.innerHTML='＋';document.body.appendChild(fab);}
+  fab.onclick=()=>{document.getElementById('a-date').value=todayStr();document.getElementById('a-time').value='10:00';openModal('appt-modal');};
+  fab.style.display='flex';
+}
+function updateApptStatus(id,status){state.appointments=state.appointments.map(a=>a.id===id?{...a,status}:a);save();renderPage('appointments');showToast('Status updated ✓');}
+function deleteAppt(id){if(confirm('Delete appointment?')){state.appointments=state.appointments.filter(a=>a.id!==id);save();renderPage('appointments');}}
+function saveAppt(){
+  const obj={customerName:document.getElementById('a-name').value,phone:document.getElementById('a-phone').value,type:document.getElementById('a-type').value,service:document.getElementById('a-service').value,technician:document.getElementById('a-tech').value,date:document.getElementById('a-date').value,time:document.getElementById('a-time').value,notes:document.getElementById('a-notes').value,status:'Scheduled'};
+  if(!obj.customerName){showToast('Customer name required');return;}
+  state.appointments.unshift({...obj,id:Date.now()});
+  save();closeModal('appt-modal');renderPage('appointments');showToast('Appointment scheduled ✓');
+}
+
+// ─── FINANCE ─────────────────────────────────────────────────────────────────
+function renderFinance(el){
+  const totalIn=state.transactions.filter(t=>t.type==='Received').reduce((s,t)=>s+t.amount,0);
+  const totalOut=state.transactions.filter(t=>t.type==='Paid').reduce((s,t)=>s+t.amount,0);
+  el.innerHTML=`
+  <div style="padding:0 0 80px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
+      <div class="kpi" style="border-color:rgba(16,185,129,0.3)">
+        <div style="color:var(--muted);font-size:10px">RECEIVED</div>
+        <div style="color:var(--green);font-size:18px;font-weight:900;margin-top:6px">${fmt(totalIn)}</div>
+      </div>
+      <div class="kpi" style="border-color:rgba(239,68,68,0.3)">
+        <div style="color:var(--muted);font-size:10px">PAID OUT</div>
+        <div style="color:var(--red);font-size:18px;font-weight:900;margin-top:6px">${fmt(totalOut)}</div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="color:var(--muted);font-size:13px">Net Balance</span>
+        <span style="color:var(--accent);font-size:20px;font-weight:900">${fmt(totalIn-totalOut)}</span>
+      </div>
+    </div>
+    ${state.transactions.map(t=>`
+    <div class="list-item">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:3px">
+            ${badge(t.type,t.type==='Received'?'#10b981':'#ef4444')}
+            <span style="color:var(--text);font-size:13px;font-weight:700">${t.customer}</span>
+          </div>
+          <div class="sub">${t.date} • ${t.mode} ${t.note?'• '+t.note:''}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="color:${t.type==='Received'?'var(--green)':'var(--red)'};font-weight:900;font-size:16px">${t.type==='Received'?'+':'-'}${fmt(t.amount)}</span>
+          <button onclick="deleteTxn(${t.id})" style="background:none;border:none;color:var(--red);cursor:pointer;font-size:14px">🗑️</button>
+        </div>
+      </div>
+    </div>`).join('')}
+  </div>`;
+  let fab=document.getElementById('fab');if(!fab){fab=document.createElement('button');fab.id='fab';fab.className='fab';fab.innerHTML='＋';document.body.appendChild(fab);}
+  fab.onclick=()=>{document.getElementById('t-date').value=todayStr();openModal('txn-modal');};
+  fab.style.display='flex';
+}
+function deleteTxn(id){if(confirm('Delete transaction?')){state.transactions=state.transactions.filter(t=>t.id!==id);save();renderPage('finance');}}
+function saveTxn(){
+  const obj={date:document.getElementById('t-date').value,type:document.getElementById('t-type').value,customer:document.getElementById('t-name').value,amount:Number(document.getElementById('t-amount').value)||0,mode:document.getElementById('t-mode').value,note:document.getElementById('t-note').value};
+  if(!obj.customer||!obj.amount){showToast('Customer & Amount required');return;}
+  state.transactions.unshift({...obj,id:Date.now()});
+  save();closeModal('txn-modal');renderPage('finance');showToast('Transaction saved ✓');
+}
+
+// ─── PRODUCTS ────────────────────────────────────────────────────────────────
+function renderProducts(el){
+  el.innerHTML=`
+  <div style="padding:0 0 80px">
+    <div class="product-grid">
+      ${state.products.map(p=>`
+      <div class="product-card">
+        ${badge(p.category,'#00b4d8')}
+        <div style="color:var(--text);font-weight:800;font-size:13px;margin:8px 0 2px;line-height:1.3">${p.name}</div>
+        <div style="color:var(--muted);font-size:10px;margin-bottom:8px">${p.sku}</div>
+        <div style="color:var(--green);font-size:16px;font-weight:900">${fmt(p.price)}</div>
+        <div style="color:${p.stock<5?'var(--red)':'var(--muted)'};font-size:10px;margin-top:2px">Stock: ${p.stock} ${p.stock<5?'⚠️':''}</div>
+        <div style="display:flex;gap:6px;margin-top:10px">
+          <button onclick="editProduct(${p.id})" style="background:none;border:none;color:var(--accent);cursor:pointer;font-size:16px">✏️</button>
+          <button onclick="deleteProduct(${p.id})" style="background:none;border:none;color:var(--red);cursor:pointer;font-size:16px">🗑️</button>
+        </div>
+      </div>`).join('')}
+    </div>
+  </div>`;
+  let fab=document.getElementById('fab');if(!fab){fab=document.createElement('button');fab.id='fab';fab.className='fab';fab.innerHTML='＋';document.body.appendChild(fab);}
+  fab.onclick=()=>{['p-name','p-sku','p-price','p-stock'].forEach(id=>document.getElementById(id).value='');document.getElementById('p-id').value='';document.getElementById('product-modal-title').textContent='Add Product';openModal('product-modal');};
+  fab.style.display='flex';
+}
+function editProduct(id){
+  const p=state.products.find(x=>x.id===id);if(!p)return;
+  document.getElementById('product-modal-title').textContent='Edit Product';
+  document.getElementById('p-name').value=p.name;document.getElementById('p-sku').value=p.sku;
+  document.getElementById('p-price').value=p.price;document.getElementById('p-stock').value=p.stock;
+  document.getElementById('p-cat').value=p.category;document.getElementById('p-id').value=p.id;
+  openModal('product-modal');
+}
+function saveProduct(){
+  const id=document.getElementById('p-id').value;
+  const obj={name:document.getElementById('p-name').value,category:document.getElementById('p-cat').value,sku:document.getElementById('p-sku').value,price:Number(document.getElementById('p-price').value)||0,stock:Number(document.getElementById('p-stock').value)||0};
+  if(!obj.name){showToast('Name required');return;}
+  if(id){state.products=state.products.map(p=>p.id==id?{...p,...obj}:p);}
+  else{state.products.push({...obj,id:Date.now()});}
+  save();closeModal('product-modal');renderPage('products');showToast('Product saved ✓');
+}
+function deleteProduct(id){if(confirm('Delete product?')){state.products=state.products.filter(p=>p.id!==id);save();renderPage('products');}}
+
+// ─── AMC LETTERS ─────────────────────────────────────────────────────────────
+function renderAMC(el){
+  const due=state.customers.filter(c=>c.amcStatus==='Due'||c.amcStatus==='Expired');
+  el.innerHTML=`
+  <div style="padding:0 0 80px">
+    <div class="card" style="border-color:rgba(245,158,11,0.3)">
+      <div style="color:var(--yellow);font-weight:800;font-size:14px;margin-bottom:12px">⚠️ AMC Due / Expired (${due.length})</div>
+      ${due.length===0?'<div style="color:var(--green);font-size:12px">All AMCs Active ✅</div>':
+        due.map(c=>`
+        <div style="padding:10px 0;border-bottom:1px solid var(--border)">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px">
+            <div>
+              <div style="color:var(--text);font-weight:700;font-size:13px">${c.name}</div>
+              <div style="color:var(--muted);font-size:11px">${c.service} • ${c.amcDate||'No date'}</div>
+            </div>
+            ${badge(c.amcStatus,amcColor[c.amcStatus])}
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button onclick="generateLetter(${c.id},'renewal')" class="btn btn-ghost btn-sm">📄 Renewal Letter</button>
+            <a href="https://wa.me/91${c.phone}?text=${encodeURIComponent('Dear '+c.name+', Your AMC for '+c.service+' is '+c.amcStatus+' (Date: '+c.amcDate+'). Please renew to continue enjoying priority service. Call: 9876543210. MAAX Electronic Security Solutions, Chennai.')}" target="_blank" class="btn btn-sm" style="background:rgba(37,211,102,0.15);color:#25d366;border:1px solid rgba(37,211,102,0.3)">💬 WhatsApp</a>
+          </div>
+        </div>`).join('')}
+    </div>
+    <div class="card">
+      <div style="color:var(--text);font-weight:800;font-size:14px;margin-bottom:12px">📄 Generate Letter for Any Customer</div>
+      ${state.customers.map(c=>`
+      <div style="padding:8px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div style="color:var(--text);font-size:13px;font-weight:700">${c.name}</div>
+          <div style="color:var(--muted);font-size:11px">${c.service}</div>
+        </div>
+        <button onclick="generateLetter(${c.id},'renewal')" class="btn btn-ghost btn-sm">📄 Letter</button>
+      </div>`).join('')}
+    </div>
+  </div>`;
+  let fab=document.getElementById('fab');if(fab)fab.style.display='none';
+}
+
+function generateLetter(id, type){
+  const c=state.customers.find(x=>x.id===id);if(!c)return;
+  const letter=`MAAX ELECTRONIC SECURITY SOLUTIONS
+Chennai | Ph: 9876543210
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Date: ${new Date().toLocaleDateString('en-IN')}
+Ref: MAAX/AMC/${c.id}/${new Date().getFullYear()}
+
+To,
+${c.name}
+${c.address||'Chennai'}
+
+Dear ${c.name},
+
+Sub: AMC Renewal Notice - ${c.service} System
+
+Your Annual Maintenance Contract for ${c.service} 
+system is ${c.amcStatus} on ${c.amcDate||'N/A'}.
+
+Benefits of AMC Renewal:
+✅ Priority service within 24 hours
+✅ Free labor for all service visits  
+✅ Discounted spare parts
+✅ Annual health checkup
+✅ 24x7 technical support
+
+Please contact us immediately to renew.
+
+📞 9876543210
+📧 info@maaxsecurity.in
+
+Yours sincerely,
+MAAX Electronic Security Solutions
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━`;
+  alert(letter);
+}
+
+// ─── DAILY PLAN ──────────────────────────────────────────────────────────────
+function renderDailyPlan(el){
+  const done=state.dailyPlan.filter(t=>t.status==='Done').length;
+  const pct=state.dailyPlan.length?Math.round(done/state.dailyPlan.length*100):0;
+  el.innerHTML=`
+  <div style="padding:0 0 80px">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+        <span style="color:var(--muted);font-size:12px">Today's Progress</span>
+        <span style="color:var(--accent);font-weight:800">${done}/${state.dailyPlan.length} • ${pct}%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+    </div>
+    ${['High','Medium','Low'].map(pri=>{
+      const tasks=state.dailyPlan.filter(t=>t.priority===pri);
+      if(!tasks.length)return '';
+      return `<div style="margin-bottom:4px">
+        <div style="color:${priColor[pri]};font-size:11px;font-weight:800;margin:10px 0 8px;display:flex;align-items:center;gap:6px">
+          <span style="width:8px;height:8px;border-radius:50%;background:${priColor[pri]};display:inline-block"></span>${pri} Priority (${tasks.length})
+        </div>
+        ${tasks.map(t=>`
+        <div class="list-item" style="padding:10px 14px;opacity:${t.status==='Done'?0.55:1}">
+          <div class="check-item" style="border:none;padding:0">
+            <button class="check-box ${t.status==='Done'?'checked':''}" onclick="toggleTask(${t.id})">
+              ${t.status==='Done'?'✓':''}
+            </button>
+            <div style="flex:1">
+              <div style="color:${t.status==='Done'?'var(--muted)':'var(--text)'};font-size:13px;text-decoration:${t.status==='Done'?'line-through':'none'}">${t.task}</div>
+              ${t.time?`<div style="color:var(--accent);font-size:10px;margin-top:2px">⏰ ${t.time}</div>`:''}
+            </div>
+            <button onclick="deleteTask(${t.id})" style="background:none;border:none;color:var(--red);cursor:pointer;font-size:14px">✕</button>
+          </div>
+        </div>`).join('')}
+      </div>`;
+    }).join('')}
+  </div>`;
+  let fab=document.getElementById('fab');if(!fab){fab=document.createElement('button');fab.id='fab';fab.className='fab';fab.innerHTML='＋';document.body.appendChild(fab);}
+  fab.onclick=()=>{document.getElementById('task-text').value='';document.getElementById('task-time').value='';openModal('task-modal');};
+  fab.style.display='flex';
+}
+function toggleTask(id){state.dailyPlan=state.dailyPlan.map(t=>t.id===id?{...t,status:t.status==='Done'?'Pending':'Done'}:t);save();renderPage('dailyplan');}
+function deleteTask(id){state.dailyPlan=state.dailyPlan.filter(t=>t.id!==id);save();renderPage('dailyplan');}
+function saveTask(){
+  const text=document.getElementById('task-text').value;
+  if(!text){showToast('Task required');return;}
+  state.dailyPlan.push({id:Date.now(),task:text,priority:document.getElementById('task-priority').value,time:document.getElementById('task-time').value,status:'Pending'});
+  save();closeModal('task-modal');renderPage('dailyplan');showToast('Task added ✓');
+}
+
+// ─── WHATSAPP ────────────────────────────────────────────────────────────────
+const waMsgs = {
+  'AMC Renewal':'Dear {name}, Your AMC for {service} is due on {date}. Please renew to continue priority service. Call 9876543210. MAAX Security Solutions.',
+  'Service Reminder':'Dear {name}, Your service appointment is scheduled. Our technician will visit. Call 9876543210 for any queries. MAAX Security.',
+  'Festival Greetings':'🎊 Dear {name}, Season\'s greetings from MAAX Electronic Security Solutions! Wishing you joy and happiness. 🙏',
+  'Payment Reminder':'Dear {name}, This is a gentle reminder for your pending payment. Please contact us at 9876543210. MAAX Security.',
+  'Follow Up':'Dear {name}, Following up on your recent {service} service. How is everything working? Reach us at 9876543210. MAAX Security.',
+};
+let waTemplate='AMC Renewal';
+function renderWhatsApp(el){
+  el.innerHTML=`
+  <div style="padding:0 0 80px">
+    <div class="card">
+      <div style="color:var(--text);font-weight:800;font-size:14px;margin-bottom:12px">📝 Message Template</div>
+      ${Object.keys(waMsgs).map(k=>`<button onclick="waTemplate='${k}';renderPage('whatsapp')" class="btn btn-sm" style="margin:3px;background:${waTemplate===k?'rgba(0,180,216,0.2)':'transparent'};color:${waTemplate===k?'var(--accent)':'var(--muted)'};border:1px solid ${waTemplate===k?'rgba(0,180,216,0.4)':'var(--border)'};">${k}</button>`).join('')}
+      <div style="margin-top:12px;background:var(--bg);border-radius:8px;padding:12px;color:var(--text);font-size:12px;line-height:1.6;border:1px solid var(--border)">${waMsgs[waTemplate]}</div>
+    </div>
+    <div class="card">
+      <div style="color:var(--text);font-weight:800;font-size:14px;margin-bottom:12px">👥 Send to Customers</div>
+      ${state.customers.map(c=>{
+        const msg=waMsgs[waTemplate].replace(/{name}/g,c.name).replace(/{service}/g,c.service).replace(/{date}/g,c.amcDate||'N/A');
+        return `<div style="padding:8px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div style="color:var(--text);font-size:13px;font-weight:700">${c.name}</div>
+            <div style="color:var(--muted);font-size:11px">${c.phone} • ${c.service}</div>
+          </div>
+          <a href="https://wa.me/91${c.phone}?text=${encodeURIComponent(msg)}" target="_blank" class="btn btn-sm" style="background:rgba(37,211,102,0.15);color:#25d366;border:1px solid rgba(37,211,102,0.3);text-decoration:none">💬 Send</a>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>`;
+  let fab=document.getElementById('fab');if(fab)fab.style.display='none';
+}
+
+// ─── REMINDERS ───────────────────────────────────────────────────────────────
+function renderReminders(el){
+  const expired=state.customers.filter(c=>c.amcStatus==='Expired');
+  const due=state.customers.filter(c=>c.amcStatus==='Due');
+  const pending=state.customers.filter(c=>c.balance>0);
+  const upcoming=state.appointments.filter(a=>a.status==='Scheduled'||a.status==='Pending');
+  el.innerHTML=`
+  <div style="padding:0 0 80px">
+    <div class="card" style="border-color:rgba(239,68,68,0.3)">
+      <div style="color:var(--red);font-weight:800;font-size:14px;margin-bottom:10px">🚨 AMC Expired (${expired.length})</div>
+      ${expired.length===0?'<div style="color:var(--green);font-size:12px">None ✅</div>':
+        expired.map(c=>`<div style="padding:8px 0;border-bottom:1px solid var(--border)">
+          <div style="color:var(--text);font-weight:700;font-size:13px">${c.name}</div>
+          <div style="color:var(--muted);font-size:11px">${c.phone} • ${c.service} • ${c.amcDate}</div>
+          <div style="margin-top:6px;display:flex;gap:6px">
+            <a href="tel:${c.phone}" class="btn btn-ghost btn-sm">📞</a>
+            <a href="https://wa.me/91${c.phone}?text=${encodeURIComponent('Dear '+c.name+', your AMC has EXPIRED. Please renew urgently. Call 9876543210. MAAX Security.')}" target="_blank" class="btn btn-sm" style="background:rgba(37,211,102,0.15);color:#25d366;border:1px solid rgba(37,211,102,0.3);text-decoration:none">💬 Remind</a>
+          </div>
+        </div>`).join('')}
+    </div>
+    <div class="card" style="border-color:rgba(245,158,11,0.3)">
+      <div style="color:var(--yellow);font-weight:800;font-size:14px;margin-bottom:10px">⚠️ AMC Due Soon (${due.length})</div>
+      ${due.length===0?'<div style="color:var(--green);font-size:12px">None ✅</div>':
+        due.map(c=>`<div style="padding:8px 0;border-bottom:1px solid var(--border)">
+          <div style="color:var(--text);font-weight:700;font-size:13px">${c.name} <span style="color:var(--yellow);font-size:11px">Due: ${c.amcDate}</span></div>
+          <div style="color:var(--muted);font-size:11px">${c.phone} • ${c.service}</div>
+          <div style="margin-top:6px">
+            <a href="https://wa.me/91${c.phone}?text=${encodeURIComponent('Dear '+c.name+', your AMC is due on '+c.amcDate+'. Please renew soon. Call 9876543210. MAAX Security.')}" target="_blank" class="btn btn-sm" style="background:rgba(37,211,102,0.15);color:#25d366;border:1px solid rgba(37,211,102,0.3);text-decoration:none">💬 Send Reminder</a>
+          </div>
+        </div>`).join('')}
+    </div>
+    <div class="card" style="border-color:rgba(139,92,246,0.3)">
+      <div style="color:var(--purple);font-weight:800;font-size:14px;margin-bottom:10px">📅 Upcoming Calls (${upcoming.length})</div>
+      ${upcoming.length===0?'<div style="color:var(--green);font-size:12px">None ✅</div>':
+        upcoming.slice(0,6).map(a=>`<div style="padding:8px 0;border-bottom:1px solid var(--border)">
+          <div style="color:var(--text);font-weight:700;font-size:13px">${a.customerName}</div>
+          <div style="color:var(--muted);font-size:11px">${a.type} • ${a.date} ${a.time} • ${a.technician}</div>
+        </div>`).join('')}
+    </div>
+    <div class="card" style="border-color:rgba(0,180,216,0.3)">
+      <div style="color:var(--accent);font-weight:800;font-size:14px;margin-bottom:10px">💸 Pending Payments (${pending.length})</div>
+      ${pending.length===0?'<div style="color:var(--green);font-size:12px">None ✅</div>':
+        pending.map(c=>`<div style="padding:8px 0;border-bottom:1px solid var(--border)">
+          <div style="color:var(--text);font-weight:700;font-size:13px">${c.name}</div>
+          <div style="color:var(--red);font-size:12px;font-weight:700">${fmt(c.balance)} pending</div>
+          <a href="https://wa.me/91${c.phone}?text=${encodeURIComponent('Dear '+c.name+', you have a pending payment of ₹'+c.balance+'. Please settle at earliest. MAAX Security 9876543210.')}" target="_blank" class="btn btn-sm" style="margin-top:6px;background:rgba(37,211,102,0.15);color:#25d366;border:1px solid rgba(37,211,102,0.3);text-decoration:none;display:inline-flex">💬 Remind</a>
+        </div>`).join('')}
+    </div>
+  </div>`;
+  let fab=document.getElementById('fab');if(fab)fab.style.display='none';
+}
+
+// ─── ZOOM ─────────────────────────────────────────────────────────────────────
+function renderZoom(el){
+  el.innerHTML=`
+  <div style="padding:0 0 80px">
+    ${state.zoomCalls.map(z=>`
+    <div class="list-item" style="border-color:rgba(139,92,246,0.3)">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">
+        ${badge(z.type,'#8b5cf6')}
+        ${badge(z.status,'#00b4d8')}
+      </div>
+      <div class="title">${z.title}</div>
+      <div class="sub">📅 ${z.date} ⏰ ${z.time} • 👥 ${z.participants} participants</div>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <a href="${z.link||'#'}" target="_blank" class="btn btn-sm" style="background:rgba(139,92,246,0.15);color:var(--purple);border:1px solid rgba(139,92,246,0.3);text-decoration:none;flex:1;justify-content:center">🚀 Join Call</a>
+        <button onclick="deleteZoom(${z.id})" class="btn btn-danger btn-sm">🗑️</button>
+      </div>
+    </div>`).join('')}
+    ${state.zoomCalls.length===0?`<div style="text-align:center;color:var(--muted);padding:40px;font-size:13px">No zoom calls scheduled</div>`:''}
+  </div>`;
+  let fab=document.getElementById('fab');if(!fab){fab=document.createElement('button');fab.id='fab';fab.className='fab';fab.innerHTML='＋';document.body.appendChild(fab);}
+  fab.onclick=()=>{document.getElementById('z-date').value=todayStr();openModal('zoom-modal');};
+  fab.style.display='flex';
+}
+function deleteZoom(id){if(confirm('Delete?')){state.zoomCalls=state.zoomCalls.filter(z=>z.id!==id);save();renderPage('zoom');}}
+function saveZoom(){
+  const obj={title:document.getElementById('z-title').value,date:document.getElementById('z-date').value,time:document.getElementById('z-time').value,type:document.getElementById('z-type').value,participants:Number(document.getElementById('z-participants').value)||0,link:document.getElementById('z-link').value,status:'Scheduled'};
+  if(!obj.title){showToast('Title required');return;}
+  state.zoomCalls.push({...obj,id:Date.now()});
+  save();closeModal('zoom-modal');renderPage('zoom');showToast('Zoom call scheduled ✓');
+}
+
+// ─── BACKUP & RESTORE ────────────────────────────────────────────────────────
+function renderBackup(el){
+  const lastSaved = localStorage.getItem('maax_last_saved') || 'Never';
+  const dataSize = (JSON.stringify(state).length / 1024).toFixed(1);
+  el.innerHTML=`
+  <div style="padding:0 0 80px">
+
+    <!-- Status Card -->
+    <div class="card" style="border-color:rgba(16,185,129,0.4);margin-bottom:14px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+        <div style="background:rgba(16,185,129,0.15);border-radius:10px;padding:10px;font-size:22px">💾</div>
+        <div>
+          <div style="color:var(--green);font-weight:900;font-size:15px">Auto-Save Active</div>
+          <div style="color:var(--muted);font-size:11px">Every change saves instantly</div>
+        </div>
+      </div>
+      <div style="background:var(--bg);border-radius:8px;padding:12px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center">
+        <div>
+          <div style="color:var(--text);font-weight:900;font-size:18px">${state.customers.length}</div>
+          <div style="color:var(--muted);font-size:10px">Customers</div>
+        </div>
+        <div>
+          <div style="color:var(--text);font-weight:900;font-size:18px">${state.appointments.length}</div>
+          <div style="color:var(--muted);font-size:10px">Appointments</div>
+        </div>
+        <div>
+          <div style="color:var(--text);font-weight:900;font-size:18px">${state.transactions.length}</div>
+          <div style="color:var(--muted);font-size:10px">Transactions</div>
+        </div>
+      </div>
+      <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center">
+        <span style="color:var(--muted);font-size:11px">🕐 Last saved: <span style="color:var(--accent)">${lastSaved}</span></span>
+        <span style="color:var(--muted);font-size:11px">📦 Size: ${dataSize} KB</span>
+      </div>
+    </div>
+
+    <!-- Export Backup -->
+    <div class="card" style="margin-bottom:14px">
+      <div style="color:var(--text);font-weight:800;font-size:15px;margin-bottom:6px">📤 Export Backup</div>
+      <div style="color:var(--muted);font-size:12px;margin-bottom:14px;line-height:1.6">
+        Downloads all your data as a <strong style="color:var(--accent)">.json</strong> file to your phone.<br/>
+        Save it to Google Drive / WhatsApp yourself for safety.
+      </div>
+      <button class="btn btn-primary btn-block" onclick="exportBackup()" style="font-size:14px;padding:14px">
+        📥 Download Backup File
+      </button>
+      <button class="btn btn-ghost btn-block" onclick="shareBackup()" style="margin-top:8px;font-size:13px">
+        📤 Share via WhatsApp / Drive
+      </button>
+    </div>
+
+    <!-- Import Restore -->
+    <div class="card" style="margin-bottom:14px;border-color:rgba(245,158,11,0.3)">
+      <div style="color:var(--text);font-weight:800;font-size:15px;margin-bottom:6px">📂 Restore Backup</div>
+      <div style="color:var(--yellow);font-size:11px;margin-bottom:12px;background:rgba(245,158,11,0.1);border-radius:8px;padding:10px;line-height:1.5">
+        ⚠️ <strong>Warning:</strong> Restoring will replace ALL current data with the backup file. This cannot be undone.
+      </div>
+      <label style="display:block;background:rgba(245,158,11,0.1);border:2px dashed rgba(245,158,11,0.4);border-radius:10px;padding:20px;text-align:center;cursor:pointer">
+        <div style="font-size:28px;margin-bottom:6px">📁</div>
+        <div style="color:var(--yellow);font-weight:700;font-size:13px">Tap to Select Backup File</div>
+        <div style="color:var(--muted);font-size:11px;margin-top:4px">.json backup file only</div>
+        <input type="file" accept=".json" onchange="importBackup(event)" style="display:none"/>
+      </label>
+    </div>
+
+    <!-- Quick Tips -->
+    <div class="card" style="border-color:rgba(139,92,246,0.3)">
+      <div style="color:var(--purple);font-weight:800;font-size:14px;margin-bottom:10px">💡 Backup Tips</div>
+      <div style="color:var(--muted);font-size:12px;line-height:1.8">
+        ✅ Take backup weekly or monthly<br/>
+        ✅ Save backup to Google Drive<br/>
+        ✅ Send backup file to your own WhatsApp<br/>
+        ✅ Keep backup before clearing browser data<br/>
+        ✅ Backup file name: <span style="color:var(--accent)">MAAX_Backup_DATE.json</span>
+      </div>
+    </div>
+
+  </div>`;
+  let fab=document.getElementById('fab');if(fab)fab.style.display='none';
+}
+
+function exportBackup(){
+  try {
+    const backupData = {
+      version: '1.0',
+      exportedAt: new Date().toLocaleString('en-IN'),
+      exportedBy: 'MAAX CRM',
+      data: {
+        customers: state.customers,
+        appointments: state.appointments,
+        transactions: state.transactions,
+        products: state.products,
+        dailyPlan: state.dailyPlan,
+        zoomCalls: state.zoomCalls,
+      }
+    };
+    const json = JSON.stringify(backupData, null, 2);
+    const blob = new Blob([json], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const dateStr = new Date().toISOString().split('T')[0];
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `MAAX_Backup_${dateStr}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast('✅ Backup downloaded!');
+    localStorage.setItem('maax_last_backup', new Date().toLocaleString('en-IN'));
+    renderPage('backup');
+  } catch(e) {
+    showToast('❌ Export failed: '+e.message);
+  }
+}
+
+function shareBackup(){
+  try {
+    const backupData = {
+      version:'1.0',
+      exportedAt: new Date().toLocaleString('en-IN'),
+      data: {
+        customers: state.customers,
+        appointments: state.appointments,
+        transactions: state.transactions,
+        products: state.products,
+        dailyPlan: state.dailyPlan,
+        zoomCalls: state.zoomCalls,
+      }
+    };
+    const json = JSON.stringify(backupData, null, 2);
+    const blob = new Blob([json], {type:'application/json'});
+    const file = new File([blob], `MAAX_Backup_${new Date().toISOString().split('T')[0]}.json`, {type:'application/json'});
+    if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+      navigator.share({files:[file], title:'MAAX CRM Backup', text:'MAAX CRM Data Backup'});
+    } else {
+      exportBackup(); // fallback to download
+    }
+  } catch(e) { exportBackup(); }
+}
+
+function importBackup(event){
+  const file = event.target.files[0];
+  if(!file){ return; }
+  if(!file.name.endsWith('.json')){ showToast('❌ Please select a .json file'); return; }
+  const reader = new FileReader();
+  reader.onload = function(e){
+    try {
+      const parsed = JSON.parse(e.target.result);
+      // Support both direct state and wrapped backup format
+      const data = parsed.data || parsed;
+      if(!data.customers && !data.appointments){
+        showToast('❌ Invalid backup file');
+        return;
+      }
+      if(!confirm('⚠️ This will replace ALL your current data with the backup. Are you sure?')) return;
+      if(data.customers)    state.customers    = data.customers;
+      if(data.appointments) state.appointments = data.appointments;
+      if(data.transactions) state.transactions = data.transactions;
+      if(data.products)     state.products     = data.products;
+      if(data.dailyPlan)    state.dailyPlan    = data.dailyPlan;
+      if(data.zoomCalls)    state.zoomCalls    = data.zoomCalls;
+      save();
+      showToast('✅ Data restored successfully!');
+      setTimeout(()=>navigate('dashboard'), 1200);
+    } catch(err){
+      showToast('❌ Error reading file: '+err.message);
+    }
+  };
+  reader.readAsText(file);
+}
+
+// Register Service Worker for PWA offline
+if('serviceWorker' in navigator){
+  const sw=`
+    const CACHE='maax-v1';
+    const FILES=['/'];
+    self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES))));
+    self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));
+  `;
+  const blob=new Blob([sw],{type:'text/javascript'});
+  navigator.serviceWorker.register(URL.createObjectURL(blob));
+}
+
+// Create manifest link
+const mdata=document.getElementById('manifest-json').textContent;
+const mblob=new Blob([mdata],{type:'application/json'});
+const murl=URL.createObjectURL(mblob);
+const mlink=document.createElement('link');mlink.rel='manifest';mlink.href=murl;document.head.appendChild(mlink);
+
+// Init
+renderPage('dashboard');
+</script>
+</body>
+</html>
